@@ -1,5 +1,9 @@
 using Scalar.AspNetCore;
 using Asp.Versioning;
+using BootcampCLT.Domain;
+using BootcampCLT.Infrastructure;
+using BootcampCLT.Application;
+using BootcampCLT.Application.Products.Queries;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +14,13 @@ builder.Services.AddApiVersioning(options =>
 {
     options.DefaultApiVersion = new ApiVersion(1, 0);
     options.AssumeDefaultVersionWhenUnspecified = true;
-});
+    options.ApiVersionReader = new UrlSegmentApiVersionReader();
+}).AddMvc();
+builder.Services.AddScoped<IProductReadStore, InMemoryProductReadStore>();
+builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
+builder.Services.AddSingleton<IProductCreator>(services =>
+    services.GetRequiredService<IProductRepository>());
+builder.Services.AddApplication();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 

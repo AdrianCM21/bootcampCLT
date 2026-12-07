@@ -7,4 +7,7 @@
   <Folder Name="/src/BootcampCLT.Api/">
     <Project Path="src/BootcampCLT.Api/BootcampCLT.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BootcampCLT.Application.Tests/BootcampCLT.Application.Tests.csproj" />
+  </Folder>
 </Solution>
