@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BootcampCLT.Application/BootcampCLT.Application.csproj" />
+    <Project Path="src/BootcampCLT.Domain/BootcampCLT.Domain.csproj" />
+    <Project Path="src/BootcampCLT.Infrastructure/BootcampCLT.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/BootcampCLT.Api/">
+    <Project Path="src/BootcampCLT.Api/BootcampCLT.csproj" />
+  </Folder>
+</Solution>
