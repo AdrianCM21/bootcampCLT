@@ -10,11 +10,11 @@ public sealed class Product
 
     public Product(int id, string name, string? description, decimal price, int stock)
     {
-        if (string.IsNullOrWhiteSpace(name))
-            throw new DomainException("El nombre del producto es obligatorio.");
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(price);
 
-        if (price <= 0)
-            throw new DomainException("El precio debe ser mayor que cero.");
+        if (stock < 0)
+            throw new DomainException("El stock disponible no puede ser negativo.");
 
         Id = id;
         Name = name;
